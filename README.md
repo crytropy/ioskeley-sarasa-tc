@@ -22,6 +22,25 @@ herdr 可以不裝進系統：把 `.ttf` 放進 `~/.config/herdr-app/fonts/`，�
 
 一個中文字佔兩格，一格 600，字放在格子中間，所以中文的字距比更紗黑體寬。
 
+## 換成斜線 0
+
+預設的 0 中間是一點。斜線的 0 也在字型裡，有兩種換法：
+
+- **終端機可以設 OpenType 功能**：打開 `zero`，不用改字型。例如 Windows Terminal 的 `settings.json`：
+
+  ```json
+  "font": { "face": "Ioskeley Sarasa TC", "features": { "zero": 1 } }
+  ```
+
+- **不能設的（例如 herdr）**：用 `slashed_zero.py` 把兩個 0 對調，再改裝輸出資料夾裡的 `.ttf`。需要 Python：
+
+  ```sh
+  pip install -r requirements.txt
+  python slashed_zero.py <放 IoskeleySarasaTC-*.ttf 的資料夾> <輸出資料夾>
+  ```
+
+  字型名稱不變，終端機的設定不用改。裝好後重開終端機。想換回點點 0，裝回原本的 `.ttf`。
+
 ## 自己合
 
 需要 Python、Ioskeley Mono Term Nerd Font 2.2.0、Sarasa Term TC 1.0.44。把兩邊的 `.ttf` 放在同一個資料夾：
